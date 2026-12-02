@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui";
 import type { Json } from "@/types/database";
+import { ROLE_LABEL, STATUS_LABEL } from "@/lib/auth/permissions";
 
 const ACTION_LABEL: Record<string, string> = {
   "auth.login": "Login",
@@ -24,11 +25,36 @@ export type AuditRow = {
   clinic_label?: string;
 };
 
+const KEY_LABEL: Record<string, string> = {
+  role: "Papel",
+  email: "E-mail",
+  name: "Nome",
+  slug: "Endereço",
+  reason: "Motivo",
+  timezone: "Fuso",
+  old_role: "Papel anterior",
+  new_role: "Novo papel",
+  old_status: "Status anterior",
+  new_status: "Novo status",
+  old_slug: "Endereço anterior",
+  new_slug: "Novo endereço",
+  old_name: "Nome anterior",
+  new_name: "Novo nome",
+};
+
+const VALUE_LABEL: Record<string, string> = {
+  ...ROLE_LABEL,
+  ...STATUS_LABEL,
+};
+
 function describe(meta: Json): string {
   if (!meta || typeof meta !== "object" || Array.isArray(meta)) return "";
   return Object.entries(meta)
     .filter(([, v]) => v !== null && v !== "")
-    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : String(v)}`)
+    .map(([k, v]) => {
+      const value = typeof v === "object" ? JSON.stringify(v) : String(v);
+      return `${KEY_LABEL[k] ?? k}: ${VALUE_LABEL[value] ?? value}`;
+    })
     .join(" · ");
 }
 

@@ -22,16 +22,20 @@ export function MemberRowForm({
   return (
     <form action={action} className="flex flex-wrap items-center gap-2">
       <input type="hidden" name="member_id" value={memberId} />
-      <Select name="role" defaultValue={role} aria-label="Papel" className="h-9 w-40">
+      <div className="w-40">
+      <Select name="role" defaultValue={role} aria-label="Papel do membro" className="h-9">
         {roles.map((r) => (
           <option key={r} value={r}>{ROLE_LABEL[r]}</option>
         ))}
       </Select>
-      <Select name="status" defaultValue={status} aria-label="Status" className="h-9 w-36">
+      </div>
+      <div className="w-32">
+      <Select name="status" defaultValue={status} aria-label="Status do membro" className="h-9">
         {(["active", "disabled"] as const).map((s) => (
           <option key={s} value={s}>{STATUS_LABEL[s]}</option>
         ))}
       </Select>
+      </div>
       <SubmitButton variant="secondary" className="h-9" pendingText="…">Salvar</SubmitButton>
       {state.message ? (
         <span role="status" className={state.ok ? "text-xs text-emerald-700" : "text-xs text-red-600"}>{state.message}</span>

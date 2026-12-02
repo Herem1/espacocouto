@@ -115,7 +115,7 @@ test("fundação: clínicas, convites, papéis, isolamento e suspensão", async 
   await ownerAPage.getByRole("link", { name: "Equipe" }).click();
   await expect(ownerAPage.getByRole("heading", { name: "Equipe" })).toBeVisible();
   await ownerAPage.getByLabel("E-mail", { exact: true }).fill(recepA);
-  await ownerAPage.getByLabel("Papel").selectOption("reception");
+  await ownerAPage.locator("#f-role").selectOption("reception");
   await ownerAPage.getByRole("button", { name: "Gerar convite" }).click();
   const recepLink = await ownerAPage.getByTestId("copy-field").inputValue();
   const recepPage = await acceptInvite(browser, recepLink, "Recepção A");
